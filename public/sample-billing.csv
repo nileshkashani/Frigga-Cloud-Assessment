@@ -1,0 +1,4 @@
+provider,serviceName,category,amount,currency,billingDate,environment,projectName,resourceId,description
+AWS,EC2 compute,Compute,128.45,USD,2026-11-01,Production,api-platform,i-012example,Monthly compute usage
+AWS,S3 storage,Storage,24.80,USD,2026-11-03,Production,api-platform,bucket-prod,Standard storage
+GCP,Cloud SQL,Database,86.20,USD,2026-11-05,Staging,analytics,sql-staging,Staging database usage
