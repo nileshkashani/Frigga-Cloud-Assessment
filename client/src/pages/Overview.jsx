@@ -13,7 +13,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { currentPeriod, money } from '../utils/format';
+import { money } from '../utils/format';
 import { useLoad } from '../hooks/useLoad';
 import { Empty, LoadState, PageHeading, PanelTitle } from '../components/ui';
 import { BudgetBar, ExpenseLine, Metric } from '../components/dashboard/Metrics';
@@ -21,24 +21,25 @@ import { BudgetBar, ExpenseLine, Metric } from '../components/dashboard/Metrics'
 const colors = ['#5268d8', '#6c7de1', '#8e9bea', '#aeb8f0', '#cbd1f5', '#dce0f7'];
 
 export function Overview() {
-  const [period, setPeriod] = useState(currentPeriod());
-  const { data, loading, error, reload } = useLoad(`/dashboard/summary?period=${period}`);
+  const today = new Date();
+  const todayText = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const [startDate, setStartDate] = useState(`${todayText.slice(0, 7)}-01`);
+  const [endDate, setEndDate] = useState(todayText);
+  const period = startDate.slice(0, 7);
+  const rangeLabel = `${startDate} to ${endDate}`;
+  const { data, loading, error, reload } = useLoad(`/dashboard/summary?period=${period}&startDate=${startDate}&endDate=${endDate}`);
   const { data: insights } = useLoad(`/insights?period=${period}`);
-  const monthLabel = new Date(`${period}-02T00:00:00`).toLocaleDateString(undefined, {
-    month: 'long',
-    year: 'numeric',
-  });
   return (
     <>
       <PageHeading
         eyebrow="OVERVIEW"
         title="Cloud cost overview"
-        description={`Here's how your infrastructure spending looks for ${monthLabel}.`}
+        description={`Here's how your infrastructure spending looks from ${rangeLabel}.`}
       >
-        <label className="period-select">
-          <span className="sr-only">Select month</span>
-          <input type="month" value={period} onChange={(event) => setPeriod(event.target.value)} />
-        </label>
+        <div className="date-range-select">
+          <label>From <input type="date" value={startDate} max={endDate} onChange={(event) => setStartDate(event.target.value)} /></label>
+          <label>To <input type="date" value={endDate} min={startDate} max={todayText} onChange={(event) => setEndDate(event.target.value)} /></label>
+        </div>
       </PageHeading>
       <LoadState loading={loading} error={error} onRetry={reload}>
         {data && (
@@ -47,14 +48,14 @@ export function Overview() {
               <Metric
                 label="Total spend"
                 value={money(data.totalMinor, data.currency)}
-                detail={`${data.expenseCount} expense records this month`}
+                detail={`${data.expenseCount} ${data.currency} expense records in this range`}
                 icon={CircleDollarSign}
                 neutral
               />
               <Metric
-                label="Month over month"
+                label="Previous range"
                 value={`${data.changePercent > 0 ? '+' : ''}${data.changePercent}%`}
-                detail={money(data.previousMinor, data.currency) + ' last month'}
+                detail={money(data.previousMinor, data.currency) + ' in the prior date range'}
                 icon={Activity}
                 trend={data.changePercent}
               />
@@ -74,16 +75,16 @@ export function Overview() {
                 neutral
               />
               <Metric
-                label="Month-end estimate"
-                value={money(data.projectedMinor, data.currency)}
-                detail="Based on average daily spend"
+                label="Average daily spend"
+                value={money(data.expenseCount ? data.totalMinor / Math.max(1, data.daily.length) : 0, data.currency)}
+                detail="Across the selected dates"
                 icon={ChartNoAxesCombined}
                 neutral
               />
             </div>
             <div className="dashboard-grid">
               <section className="panel trend-panel">
-                <PanelTitle title="Spending trend" subtitle="Daily cost · current month" />
+                <PanelTitle title="Spending trend" subtitle={`Daily cost · ${rangeLabel}`} />
                 <div className="chart-wrap trend-chart">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={data.daily}>
@@ -99,7 +100,7 @@ export function Overview() {
                         tickLine={false}
                         axisLine={false}
                         tick={{ fill: '#9a9eaa', fontSize: 11 }}
-                        tickFormatter={(value) => (value % 5 === 1 || value === 1 ? value : '')}
+                        tickFormatter={(value, index) => (index % Math.max(1, Math.ceil(data.daily.length / 7)) === 0 ? value.slice(5) : '')}
                       />
                       <YAxis
                         tickLine={false}
@@ -110,7 +111,7 @@ export function Overview() {
                       />
                       <Tooltip
                         formatter={(value) => money(value, data.currency)}
-                        labelFormatter={(label) => `${monthLabel.split(' ')[0]} ${label}`}
+                        labelFormatter={(label) => label}
                       />
                       <Area
                         type="monotone"
@@ -125,7 +126,7 @@ export function Overview() {
                 </div>
               </section>
               <section className="panel breakdown-panel">
-                <PanelTitle title="Spend by category" subtitle="Current month" />
+                <PanelTitle title="Spend by category" subtitle={rangeLabel} />
                 <div className="chart-wrap pie-chart">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>

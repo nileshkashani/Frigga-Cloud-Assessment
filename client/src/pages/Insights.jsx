@@ -27,23 +27,21 @@ export function Insights({ user }) {
             <div className="insight-cards">
               <InsightCard
                 icon={Boxes}
-                label="Top spending category"
-                value={dashboard.byCategory[0]?.name || 'Not enough data'}
+                label="Most common category"
+                value={data.mostCommonCategory?._id || 'Not enough data'}
                 detail={
-                  dashboard.byCategory[0]
-                    ? money(dashboard.byCategory[0].amountMinor, user.defaultCurrency) +
-                      ' this month'
+                  data.mostCommonCategory
+                    ? `${data.mostCommonCategory.count} recorded expenses across all dates`
                     : 'Add expense records to compare categories.'
                 }
               />
               <InsightCard
                 icon={Cloud}
-                label="Top cloud provider"
-                value={dashboard.byProvider[0]?.name || 'Not enough data'}
+                label="Most used cloud provider"
+                value={data.mostUsedProvider?._id || 'Not enough data'}
                 detail={
-                  dashboard.byProvider[0]
-                    ? money(dashboard.byProvider[0].amountMinor, user.defaultCurrency) +
-                      ' this month'
+                  data.mostUsedProvider
+                    ? `${data.mostUsedProvider.count} recorded expenses across all dates`
                     : 'Provider mix appears when you add expenses.'
                 }
               />

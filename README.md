@@ -108,9 +108,13 @@ Deploy the Vite `client/dist` output to a static host and run the server separat
 ```bash
 cd server && npm test
 cd server && npm run lint
+cd server && npm run format:check
 cd client && npm run lint
+cd client && npm run format:check
 cd client && npm run build
 ```
+
+Use `npm run format` from either package directory to format its source and tests with the shared root `.prettierrc.json` configuration.
 
 Server tests cover percentage change, month projection, anomaly thresholds, registration and duplicate handling, session checks, expense validation/CRUD and cross-account isolation, dashboard aggregation, duplicate budgets and thresholds, and staged CSV validation/deduplication. The integration suite uses `mongodb-memory-server` and downloads MongoDB 7.0.14 into the ignored `server/.cache` directory on first run. Frontend tests cover sign-in/registration validation and expense empty/form-validation states; broader page workflow and browser/device testing remains manual. Server Oxlint uses the installation under `client/node_modules`, so install both packages before running the server lint script.
 

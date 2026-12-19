@@ -14,7 +14,15 @@ app.use(cors({ origin: config.clientUrl, credentials: true }));
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 app.use(morgan(config.nodeEnv === 'production' ? 'combined' : 'dev'));
-app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 50, standardHeaders: 'draft-7', legacyHeaders: false }));
+app.use(
+  '/api/auth',
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 50,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+  }),
+);
 app.use('/api', api);
 app.use((_req, _res, next) => next(Object.assign(new Error('Route not found.'), { status: 404 })));
 app.use(errorHandler);

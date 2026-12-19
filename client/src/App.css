@@ -273,6 +273,27 @@
   color: #454956;
   font-size: 11px;
 }
+.date-range-select {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.date-range-select label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #858996;
+  font-size: 11px;
+}
+.date-range-select input {
+  height: 35px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #e5e6ec;
+  background: #fff;
+  color: #454956;
+  font-size: 11px;
+}
 .metric-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -373,7 +394,7 @@
   padding: 14px 14px 0 0;
 }
 .pie-chart {
-  height: 142px;
+  height: 190px;
   margin-top: 8px;
 }
 .legend-list {
@@ -1412,7 +1433,7 @@ tbody tr:last-child td {
     height: 195px;
   }
   .pie-chart {
-    height: 128px;
+    height: 190px;
   }
   .filter-row {
     flex-wrap: wrap;

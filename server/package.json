@@ -8,7 +8,9 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "test": "node --test",
-    "lint": "..\\client\\node_modules\\.bin\\oxlint src tests"
+    "lint": "..\\client\\node_modules\\.bin\\oxlint src tests",
+    "format": "..\\client\\node_modules\\.bin\\prettier --write \"src/**/*.js\" \"tests/**/*.js\"",
+    "format:check": "..\\client\\node_modules\\.bin\\prettier --check \"src/**/*.js\" \"tests/**/*.js\""
   },
   "keywords": [],
   "author": "",

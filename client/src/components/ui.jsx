@@ -1,11 +1,20 @@
-import { cloneElement } from 'react';
+import { Children, cloneElement, isValidElement } from 'react';
 import { Boxes } from 'lucide-react';
 
 export function Field({ label, error, children, className = '' }) {
+  let labelledControl = false;
+  const labelledChildren = Children.map(children, (child) => {
+    if (!labelledControl && isValidElement(child) && ['input', 'select', 'textarea'].includes(child.type)) {
+      labelledControl = true;
+      return cloneElement(child, { 'aria-label': label });
+    }
+    return child;
+  });
+
   return (
     <label className={`field ${className}`}>
       <span>{label}</span>
-      {cloneElement(children, { 'aria-label': label })}
+      {labelledChildren}
       {error && <small className="field-error">{error}</small>}
     </label>
   );

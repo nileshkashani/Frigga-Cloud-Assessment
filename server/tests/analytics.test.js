@@ -15,8 +15,18 @@ test('month projection scales daily spend to full month', () => {
 });
 
 test('anomaly detection requires sufficient history and a material increase', () => {
-  assert.deepEqual(findAnomalies([{ date: '2026-01-01', amountMinor: 2000 }, { date: '2026-01-02', amountMinor: 3000 }, { date: '2026-01-03', amountMinor: 2000 }]), []);
-  const rows = [1000, 1200, 900, 5000].map((amountMinor, index) => ({ date: `2026-01-0${index + 1}`, amountMinor }));
+  assert.deepEqual(
+    findAnomalies([
+      { date: '2026-01-01', amountMinor: 2000 },
+      { date: '2026-01-02', amountMinor: 3000 },
+      { date: '2026-01-03', amountMinor: 2000 },
+    ]),
+    [],
+  );
+  const rows = [1000, 1200, 900, 5000].map((amountMinor, index) => ({
+    date: `2026-01-0${index + 1}`,
+    amountMinor,
+  }));
   assert.equal(findAnomalies(rows).length, 1);
   assert.equal(findAnomalies(rows)[0].increasePercent, 384);
   assert.deepEqual(findAnomalies(rows, { minBaselineMinor: 2000 }), []);
