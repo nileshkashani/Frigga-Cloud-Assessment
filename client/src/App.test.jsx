@@ -8,7 +8,11 @@ vi.mock('./services/api', () => ({
   messageFor: () => 'API unavailable',
 }));
 
-afterEach(() => { cleanup(); window.history.replaceState({}, '', '/'); api.get.mockReset().mockRejectedValue(new Error('offline')); });
+afterEach(() => {
+  cleanup();
+  window.history.replaceState({}, '', '/');
+  api.get.mockReset().mockRejectedValue(new Error('offline'));
+});
 
 describe('CloudCost sign in', () => {
   it('shows required and invalid email feedback before submitting', async () => {
@@ -34,9 +38,20 @@ describe('CloudCost sign in', () => {
 
   it('shows an empty expense table and validates a new expense form', async () => {
     window.history.replaceState({}, '', '/expenses');
-    api.get.mockImplementation(async (url) => url === '/auth/me'
-      ? { data: { user: { id: 'user-1', name: 'Taylor', email: 'taylor@example.com', defaultCurrency: 'USD' } } }
-      : { data: { items: [], total: 0, page: 1, pages: 0 } });
+    api.get.mockImplementation(async (url) =>
+      url === '/auth/me'
+        ? {
+            data: {
+              user: {
+                id: 'user-1',
+                name: 'Taylor',
+                email: 'taylor@example.com',
+                defaultCurrency: 'USD',
+              },
+            },
+          }
+        : { data: { items: [], total: 0, page: 1, pages: 0 } },
+    );
     render(<App />);
     expect(await screen.findByText('No expense records match these filters.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Add expense' }));
