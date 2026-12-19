@@ -36,14 +36,20 @@ flowchart LR
 
 ```text
 client/
-  src/App.jsx                 App shell and page workflows
+  src/App.jsx                 Session check and application entry
+  src/pages/                  Overview, expenses, budgets, insights, imports, settings
+  src/components/layout/     Authentication and responsive app shell
+  src/components/             Shared UI, charts, and feature dialogs
+  src/hooks/                  Shared asynchronous data loading
   src/services/api.js         Axios client and API error messages
   src/utils/format.js         Currency and period formatting
 server/
   src/config/                 Environment validation
   src/middleware/             Authentication and errors
   src/models/                 User, Expense, Budget, ImportJob
-  src/routes/api.js           REST handlers and request validation
+  src/routes/                 Feature routers mounted by routes/api.js
+  src/validators/             Shared expense validation and money mapping
+  src/utils/                  Period and route ID helpers
   src/services/analytics.js   Financial estimates and anomaly rule
   tests/                      Analytics unit tests
 public/sample-billing.csv     Import-ready example
