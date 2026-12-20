@@ -85,7 +85,7 @@ export function Auth({ onAuthenticated }) {
         </button>
       </form>
       <span className="auth-foot">
-        <ShieldCheck size={14} /> Your billing data stays private to your account
+         use test credientials: ema<b>
       </span>
     </main>
   );
