@@ -23,6 +23,7 @@ app.use(
     legacyHeaders: false,
   }),
 );
+app.get('/', (_req, res) => res.send('Frigga Cloud API is running.'));
 app.use('/api', api);
 app.use((_req, _res, next) => next(Object.assign(new Error('Route not found.'), { status: 404 })));
 app.use(errorHandler);
