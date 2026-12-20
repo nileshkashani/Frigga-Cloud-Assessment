@@ -231,10 +231,10 @@ export function Overview() {
                 )}
               </section>
             </div>
-            <div className="data-note">
+            {/* <div className="data-note">
               <ShieldCheck size={14} /> Data is calculated from your saved billing records. No live
               cloud account is connected.
-            </div>
+            </div> */}
           </>
         )}
       </LoadState>

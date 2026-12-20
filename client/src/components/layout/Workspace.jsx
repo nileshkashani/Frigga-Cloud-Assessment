@@ -72,10 +72,7 @@ export function Workspace({ user, onUser }) {
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="plan-chip">
-            <span className="plan-dot" />
-            <span>Personal workspace</span>
-          </div>
+         
           <button className="profile-row" onClick={logout} title="Sign out">
             <span className="avatar">{user.name?.slice(0, 1).toUpperCase()}</span>
             <span className="profile-text">
@@ -105,14 +102,6 @@ export function Workspace({ user, onUser }) {
           <div className="breadcrumb">
             CloudCost <span>/</span> <strong>{title}</strong>
           </div>
-          <div className="top-actions">
-            <span className="saved-status">
-              <i /> Saved billing records
-            </span>
-            <span className="top-avatar" aria-hidden="true">
-              {user.name?.slice(0, 1).toUpperCase()}
-            </span>
-          </div>
         </header>
         <main className="content">
           <Routes>
@@ -125,8 +114,7 @@ export function Workspace({ user, onUser }) {
             <Route path="*" element={<Overview />} />
           </Routes>
           <footer>
-            CloudCost · Manual and imported billing records · No live cloud provider connection
-          </footer>
+            CloudCost - Built by Nilesh Kashani under Frigga Cloud Lab's Assesment Guidelines. </footer>
         </main>
       </div>
     </div>

@@ -92,13 +92,13 @@ export function Budgets({ user }) {
             </div>
           )}
         </div>
-        <div className="info-strip">
+        {/* <div className="info-strip">
           <ShieldCheck size={16} />
           <span>
             Category budgets track a subset of spend and are shown separately. They do not add to or
             change the overall total.
           </span>
-        </div>
+        </div> */}
       </LoadState>
       {dialog && (
         <BudgetDialog

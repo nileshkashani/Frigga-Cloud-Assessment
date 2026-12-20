@@ -44,18 +44,18 @@ export function Imports() {
   return (
     <>
       <PageHeading
-        eyebrow="BILLING DATA"
+        eyebrow="ADD EXPENSES"
         title="Import a CSV"
-        description="Bring your existing billing exports into one clear view."
+        description="import a csv to automatically add billing records to your account. "
       />
       <section className="panel import-panel">
         <div className="upload-icon">
           <FileUp size={21} />
         </div>
-        <h2>Upload billing records</h2>
-        <p>Choose a CSV file to validate and preview before it is saved.</p>
+        <h2>Upload a CSV</h2>
+        {/* <p>Choose a CSV file to validate and preview before it is saved.</p> */}
         <label className="file-picker">
-          <input
+          <input 
             type="file"
             accept=".csv,text/csv"
             onChange={(event) => {
@@ -72,12 +72,10 @@ export function Imports() {
         <div className="csv-help">
           <strong>Required columns</strong>
           <code>provider, serviceName, category, amount, currency, billingDate, environment</code>
-          <span>
-            Optional: projectName, resourceId, description. Dates use YYYY-MM-DD. Rows are imported
-            independently; duplicate rows are skipped.
-          </span>
-          <a href="/sample-billing.csv" download>
-            Download sample CSV <span>↓</span>
+         
+          <a href="/sample-billing.csv" download
+             className="text-button auth-switch">
+            Try uploading a sample CSV <span>↓</span>
           </a>
         </div>
       </section>
