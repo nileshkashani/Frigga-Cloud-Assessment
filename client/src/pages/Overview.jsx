@@ -18,7 +18,7 @@ import { useLoad } from '../hooks/useLoad';
 import { Empty, LoadState, PageHeading, PanelTitle } from '../components/ui';
 import { BudgetBar, ExpenseLine, Metric } from '../components/dashboard/Metrics';
 
-const colors = ['#5268d8', '#6c7de1', '#8e9bea', '#aeb8f0', '#cbd1f5', '#dce0f7'];
+const colors = ['#b6ff2e', '#d7ff92', '#8fc51d', '#ffffff', '#737985', '#434854'];
 
 export function Overview() {
   const today = new Date();
@@ -90,24 +90,31 @@ export function Overview() {
                     <AreaChart data={data.daily}>
                       <defs>
                         <linearGradient id="spendFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#5268d8" stopOpacity={0.14} />
-                          <stop offset="95%" stopColor="#5268d8" stopOpacity={0} />
+                          <stop offset="0%" stopColor="#b6ff2e" stopOpacity={0.14} />
+                          <stop offset="95%" stopColor="#b6ff2e" stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid vertical={false} stroke="#eff0f3" />
+                      <CartesianGrid vertical={false} stroke="#414650" />
                       <XAxis
                         dataKey="day"
                         tickLine={false}
                         axisLine={false}
-                        tick={{ fill: '#9a9eaa', fontSize: 11 }}
+                        tick={{ fill: '#aab0bb', fontSize: 11 }}
                         tickFormatter={(value, index) => (index % Math.max(1, Math.ceil(data.daily.length / 7)) === 0 ? value.slice(5) : '')}
                       />
                       <YAxis
                         tickLine={false}
                         axisLine={false}
-                        tick={{ fill: '#9a9eaa', fontSize: 11 }}
-                        tickFormatter={(value) => money(value, data.currency)}
-                        width={64}
+                        tick={{ fill: '#aab0bb', fontSize: 11 }}
+                        tickFormatter={(value) =>
+                          new Intl.NumberFormat(undefined, {
+                            style: 'currency',
+                            currency: data.currency,
+                            notation: 'compact',
+                            maximumFractionDigits: 1,
+                          }).format(value / 100)
+                        }
+                        width={76}
                       />
                       <Tooltip
                         formatter={(value) => money(value, data.currency)}
@@ -117,8 +124,8 @@ export function Overview() {
                         type="monotone"
                         dataKey="amountMinor"
                         name="Spend"
-                        stroke="#5268d8"
-                        strokeWidth={2}
+                        stroke="#b6ff2e"
+                        strokeWidth={3}
                         fill="url(#spendFill)"
                       />
                     </AreaChart>

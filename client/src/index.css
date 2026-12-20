@@ -7,24 +7,27 @@
     BlinkMacSystemFont,
     'Segoe UI',
     sans-serif;
-  color: #252833;
-  background: #f8f9fb;
+  color: #f3f5ef;
+  background: #23262f;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --ink: #252833;
-  --muted: #818695;
-  --line: #e9eaf0;
-  --white: #fff;
-  --blue: #5268d8;
-  --green: #228866;
+  --ink: #23262f;
+  --muted: #aab0bb;
+  --line: #414650;
+  --white: #ffffff;
+  --blue: #b6ff2e;
+  --green: #587b16;
+  --lime: #b6ff2e;
+  --graphite: #23262f;
+  --surface: #2d313c;
   --amber: #b67d17;
   --red: #bb515a;
   --sans: 'DM Sans', sans-serif;
   --heading: 'Manrope', 'DM Sans', sans-serif;
   font-size: 14px;
   line-height: 1.5;
-  color-scheme: light;
+  color-scheme: dark;
 }
 * {
   box-sizing: border-box;
@@ -55,12 +58,12 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid #5268d844;
+  outline: 3px solid #b6ff2e66;
   outline-offset: 2px;
 }
 ::selection {
-  background: #dfe4ff;
-  color: #26399d;
+  background: #b6ff2e;
+  color: #23262f;
 }
 #root {
   min-height: 100vh;

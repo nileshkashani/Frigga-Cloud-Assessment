@@ -19,19 +19,23 @@ router.get('/', async (req, res) => {
     {
       $match: {
         userId: req.user._id,
-        currency: req.user.defaultCurrency,
         billingDate: { $gte: start, $lt: end },
       },
     },
-    { $group: { _id: '$category', amount: { $sum: '$amountMinor' } } },
+    {
+      $group: {
+        _id: { category: '$category', currency: '$currency' },
+        amount: { $sum: '$amountMinor' },
+      },
+    },
   ]);
-  const overall = totals.reduce((sum, row) => sum + row.amount, 0);
   res.json({
     budgets: budgets.map((budget) => {
+      const currencyTotals = totals.filter((row) => row._id.currency === budget.currency);
       const spentMinor =
         budget.scope === 'Overall'
-          ? overall
-          : totals.find((row) => row._id === budget.scope)?.amount || 0;
+          ? currencyTotals.reduce((sum, row) => sum + row.amount, 0)
+          : currencyTotals.find((row) => row._id.category === budget.scope)?.amount || 0;
       const utilization = Math.round((spentMinor / budget.amountMinor) * 100);
       const alert =
         utilization >= 100
