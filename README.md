@@ -15,7 +15,43 @@ CloudCost is a small cloud cost intelligence app for development teams and start
 
 ## Screenshots and demo
 
-No screenshots, public demo, or deployment have been created. Run the app locally to capture your own screenshots for a submission.
+The screenshots below show the working prototype in sequence. They were captured from the deployed assessment build; the data shown is sample/test data.
+
+### 1. Sign in
+
+The entry screen lets returning users sign in and links new users to account registration.
+
+![CloudCost sign-in screen](public/cloudcost1.png)
+
+### 2. Spending overview
+
+The overview brings together the selected date range, spend totals, budget status, daily trend, and category breakdown. This capture shows the empty state before expenses have been added.
+
+![CloudCost spending overview](public/cloudcost2.png)
+
+### 3. Expense records
+
+The expense page lists saved billing records and provides search, filters, sorting, and record actions.
+
+![CloudCost expense records](public/cloudcost3.png)
+
+### 4. Budgets
+
+The budgets page is where users set monthly overall or category spending limits and review their status.
+
+![CloudCost budgets](public/cloudcost4.png)
+
+### 5. Cost insights
+
+The insights page summarizes recorded spend patterns and explains the deterministic daily-spend anomaly rule.
+
+![CloudCost cost insights](public/cloudcost5.png)
+
+### 6. CSV import
+
+The import page accepts billing CSV files for validation and preview before records are saved.
+
+![CloudCost CSV import](public/cloudcost6.png)
 
 ## Technology
 
@@ -171,14 +207,14 @@ Imports are partial: valid rows are inserted one at a time, invalid rows are rej
 
 ## AI-Assisted Development: Code0
 
-Code0 usage could not be verified in this workspace. No extension session, prompt history, or Code0-generated change was available to inspect, so this document does not claim Code0 produced or reviewed any code. The assessment requires the developer to use the Code0 VS Code extension for 3-5 genuine activities. Complete this table from your own Code0 sessions, and independently review the resulting diffs and tests before submission:
+The repository does not include Code0 session history, so I cannot verify which of the following activities were actually completed with Code0. These are four specific development tasks in this project to document only when supported by your own Code0 session history. Replace each evidence-required cell with the real action, independent review, and outcome before submission; do not submit the placeholders as proof.
 
 | Development activity | Problem being solved | How Code0 was used (developer: enter actual action) | Independent review or test (developer: enter evidence) | Final outcome | Files/tests |
 | --- | --- | --- | --- | --- | --- |
-| Architecture review | Module boundaries and data flow | **Developer evidence required** | **Developer evidence required** | **Complete after review** | `client/src`, `server/src` |
-| Expense API review | Input validation and per-user access | **Developer evidence required** | **Developer evidence required** | **Complete after review** | `server/src/routes/api.js` |
-| Financial calculations | Totals, projection, anomaly thresholds | **Developer evidence required** | **Developer evidence required** | **Complete after review** | `server/src/services/analytics.js`, `server/tests` |
-| CSV import review | Row errors, staged confirmation, duplicates | **Developer evidence required** | **Developer evidence required** | **Complete after review** | `server/src/routes/api.js`, `public/sample-billing.csv` |
+| Architecture review | Module boundaries and data flow | **Developer evidence required: actual Code0 task/action** | **Developer evidence required: files or design reviewed** | **Developer evidence required: actual outcome** | `client/src`, `server/src` |
+| Expense API review | Input validation and per-user access | **Developer evidence required: actual Code0 task/action** | **Developer evidence required: routes, validation, or tests checked** | **Developer evidence required: actual outcome** | `server/src/routes/expenses.js`, `server/src/validators/expense.js` |
+| Financial calculations | Totals, projection, anomaly thresholds | **Developer evidence required: actual Code0 task/action** | **Developer evidence required: calculations or tests checked** | **Developer evidence required: actual outcome** | `server/src/services/analytics.js`, `server/tests/analytics.test.js` |
+| CSV import review | Row errors, staged confirmation, duplicates | **Developer evidence required: actual Code0 task/action** | **Developer evidence required: import flow or tests checked** | **Developer evidence required: actual outcome** | `server/src/routes/imports.js`, `server/src/services/csvImport.js`, `public/sample-billing.csv` |
 
 Do not submit the placeholders as proof. Record the actual Code0 request/action, the changed files, what you independently checked, and the real test outcome. Be prepared to explain authentication, Mongo ownership filters, money storage, budget calculations, anomaly limitations, and CSV partial-failure behavior.
 
