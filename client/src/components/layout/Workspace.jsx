@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import {
   ChartNoAxesCombined,
-  Cloud,
   CreditCard,
   FileUp,
   LayoutDashboard,
@@ -46,7 +45,7 @@ export function Workspace({ user, onUser }) {
       <aside className={`sidebar ${mobileOpen ? 'mobile-open' : ''}`}>
         <div className="brand">
           <span className="brand-icon">
-            <Cloud size={19} />
+            <img src="/favicon.svg" alt="" />
           </span>
           <span>cloudcost</span>
           <button

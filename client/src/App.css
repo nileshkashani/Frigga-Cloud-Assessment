@@ -26,11 +26,13 @@
 .brand-icon {
   width: 30px;
   height: 30px;
-  background: #b6ff2e;
-  color: #23262f;
-  border-radius: 9px;
   display: grid;
   place-items: center;
+}
+.brand-icon img {
+  display: block;
+  width: 30px;
+  height: 30px;
 }
 .workspace-label,
 .eyebrow {

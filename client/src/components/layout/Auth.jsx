@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Cloud, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useForm } from 'react-hook-form';
 import api, { messageFor } from '../../services/api';
@@ -29,7 +29,7 @@ export function Auth({ onAuthenticated }) {
     <main className="auth-screen">
       <div className="auth-brand">
         <span className="brand-icon">
-          <Cloud size={19} />
+          <img src="/favicon.svg" alt="" />
         </span>{' '}
         cloudcost
       </div>
