@@ -85,7 +85,7 @@ export function Auth({ onAuthenticated }) {
         </button>
       </form>
       <span className="auth-foot">
-         <b>use test credientials: email: test@example.com password: test123456</b>
+        Use test credentials: <strong>test@example.com</strong> / <strong>test123456</strong>
       </span>
     </main>
   );

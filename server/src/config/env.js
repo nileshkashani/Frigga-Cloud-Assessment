@@ -11,9 +11,9 @@ if (process.env.NODE_ENV !== 'test' && process.env.JWT_SECRET?.length < 32) {
 }
 
 export const config = {
-  port: Number(process.env.PORT || 4000),
+  port: Number(process.env.PORT),
   mongoUri: process.env.MONGODB_URI,
-  jwtSecret: process.env.JWT_SECRET || 'test-secret-at-least-32-characters',
-  clientUrl: process.env.CLIENT_URL || 'https://frigga-cloud-assessment.nileshkashani45.workers.dev',
-  nodeEnv: process.env.NODE_ENV || 'development',
+  jwtSecret: process.env.JWT_SECRET,
+  clientUrl: process.env.CLIENT_URL ,
+  nodeEnv: process.env.NODE_ENV ,
 };

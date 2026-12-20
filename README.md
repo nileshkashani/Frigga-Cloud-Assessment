@@ -161,7 +161,7 @@ Imports are partial: valid rows are inserted one at a time, invalid rows are rej
 
 ## Security and known limitations
 
-- Passwords are bcrypt hashed. JWT sessions expire after seven days and use HTTP-only, SameSite=Lax cookies; production cookies require HTTPS. Cross-origin deployments require a precise `CLIENT_URL`.
+- Passwords are bcrypt hashed. JWT sessions expire after seven days and use HTTP-only cookies; local sessions use SameSite=Lax, while production uses SameSite=None and Secure so the workers.dev UI can send the cookie to the onrender.com API. Cross-origin deployments require a precise `CLIENT_URL`.
 - Helmet, explicit CORS, JSON request size limits, authentication rate limits, Zod validation, user-scoped queries, and upload row/size caps are configured.
 - No CSRF token mechanism is implemented. SameSite=Lax reduces cross-site cookie sending but deployments should review their threat model and add CSRF protection if cross-site usage requires it.
 - Currency totals aggregate only records matching the user's default currency; no foreign exchange conversion is offered.
